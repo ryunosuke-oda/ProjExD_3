@@ -97,10 +97,6 @@ class Beam:
         ビーム画像Surfaceを生成する
         引数 bird：ビームを放つこうかとん（Birdインスタンス）
         """
-        self.img = pg.image.load(f"fig/beam.png")
-        self.rct = self.img.get_rect()
-        self.rct.centery = bird.rct.centery
-        self.rct.left = bird.rct.right
         self.vx, self.vy = bird.dire[0], bird.dire[1]  #演習4 こうかとんが向いている方向を代入
         angle = math.degrees(math.atan2(-self.vy, self.vx))  #演習4 向いている方向の値を角度変換
         self.img = pg.transform.rotozoom(pg.image.load("fig/beam.png"), angle, 1.0)  #演習4 回転
